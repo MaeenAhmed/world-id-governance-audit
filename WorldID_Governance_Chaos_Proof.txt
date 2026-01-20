@@ -1,0 +1,82 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/WorldIDFinalProof.t.sol:WorldIDFinalProof
+[PASS] test_ProveAdminIsPowerless() (gas: 18893)
+Logs:
+  
+--- Test 2: Proving Official Admin is Powerless ---
+  [PASS] Deadlock Confirmed: The Official Admin is rejected.
+
+Traces:
+  [18893] WorldIDFinalProof::test_ProveAdminIsPowerless()
+    ├─ [0] console::log("\n--- Test 2: Proving Official Admin is Powerless ---") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::startPrank(0x96d55BD9c8C4706FED243c1e15825FF7854920fA)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf28dceb3:   Ownable: caller is not the owner)
+    │   └─ ← [Return]
+    ├─ [8156] 0xf7134CE138832c1456F2a91D64621eE90c2bddEa::upgradeTo(WorldIDFinalProof: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496])
+    │   ├─ [3245] 0x521e8FB3A32Ea44237DC8b1E506dd78accFDf8Bd::upgradeTo(WorldIDFinalProof: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [delegatecall]
+    │   │   └─ ← [Revert] Ownable: caller is not the owner
+    │   └─ ← [Revert] Ownable: caller is not the owner
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] console::log("[PASS] Deadlock Confirmed: The Official Admin is rejected.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+[PASS] test_ProveGovernanceChaos() (gas: 18737)
+Logs:
+  --- Test 1: Proving Governance Chaos ---
+  [PASS] Governance Chaos Confirmed: The designated Admin is NOT the owner.
+
+Traces:
+  [18737] WorldIDFinalProof::test_ProveGovernanceChaos()
+    ├─ [0] console::log("--- Test 1: Proving Governance Chaos ---") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [7316] 0xf7134CE138832c1456F2a91D64621eE90c2bddEa::owner() [staticcall]
+    │   ├─ [2421] 0x521e8FB3A32Ea44237DC8b1E506dd78accFDf8Bd::owner() [delegatecall]
+    │   │   └─ ← [Return] 0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77
+    │   └─ ← [Return] 0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77
+    ├─ [0] VM::assertNotEq(0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77, 0x96d55BD9c8C4706FED243c1e15825FF7854920fA, "Owner IS the official admin!") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77, 0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77, "Owner has changed!") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] console::log("[PASS] Governance Chaos Confirmed: The designated Admin is NOT the owner.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+[PASS] test_ProveUnknownOwnerHasControl() (gas: 532252)
+Logs:
+  
+--- Test 3: Proving the UNKNOWN Owner has full control ---
+  [PASS] UNKNOWN Owner successfully upgraded the system. Full control confirmed.
+
+Traces:
+  [532252] WorldIDFinalProof::test_ProveUnknownOwnerHasControl()
+    ├─ [0] console::log("\n--- Test 3: Proving the UNKNOWN Owner has full control ---") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [472788] → new MaliciousUUPS@0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f
+    │   └─ ← [Return] 2361 bytes of code
+    ├─ [0] VM::startPrank(0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77)
+    │   └─ ← [Return]
+    ├─ [15527] 0xf7134CE138832c1456F2a91D64621eE90c2bddEa::upgradeTo(MaliciousUUPS: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   ├─ [10632] 0x521e8FB3A32Ea44237DC8b1E506dd78accFDf8Bd::upgradeTo(MaliciousUUPS: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [delegatecall]
+    │   │   ├─ [289] MaliciousUUPS::proxiableUUID() [staticcall]
+    │   │   │   └─ ← [Return] 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc
+    │   │   ├─ emit Upgraded(implementation: MaliciousUUPS: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return]
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] VM::load(0xf7134CE138832c1456F2a91D64621eE90c2bddEa, 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f
+    ├─ [0] VM::assertEq(MaliciousUUPS: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], MaliciousUUPS: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] console::log("[PASS] UNKNOWN Owner successfully upgraded the system. Full control confirmed.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.59s (1.27s CPU time)
+
+Ran 1 test suite in 1.59s (1.59s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

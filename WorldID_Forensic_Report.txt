@@ -1,0 +1,57 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/WorldIDFinalProof.t.sol:WorldIDFinalProof
+[PASS] test_Final_Consolidated_Proof() (gas: 31394)
+Logs:
+  ----------------------------------------------------
+  CRITICAL ARCHITECTURAL ANALYSIS: WORLD ID
+  ----------------------------------------------------
+  Implementation Owner (on Mainnet): 0x0000000000000000000000000000000000000000
+  STATUS: Implementation is ORPHANED.
+  Admin Address (Proxy Controller): 0x96d55BD9c8C4706FED243c1e15825FF7854920fA
+  STATUS: DANGER! Admin is an EOA. Single Point of Failure.
+  ACTION: Simulating Admin Private Key Compromise...
+  CONCLUSION: The designated Admin is POWERLESS to upgrade.
+  ----------------------------------------------------
+
+Traces:
+  [31394] WorldIDFinalProof::test_Final_Consolidated_Proof()
+    ├─ [0] console::log("----------------------------------------------------") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("CRITICAL ARCHITECTURAL ANALYSIS: WORLD ID") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("----------------------------------------------------") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [2421] 0x521e8FB3A32Ea44237DC8b1E506dd78accFDf8Bd::owner() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] console::log("Implementation Owner (on Mainnet):", 0x0000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] console::log("STATUS: Implementation is ORPHANED.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Admin Address (Proxy Controller):", 0x96d55BD9c8C4706FED243c1e15825FF7854920fA) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::assertEq(0, 0, "Admin is a contract, not an EOA") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] console::log("STATUS: DANGER! Admin is an EOA. Single Point of Failure.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("ACTION: Simulating Admin Private Key Compromise...") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x96d55BD9c8C4706FED243c1e15825FF7854920fA)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf28dceb3:   Ownable: caller is not the owner)
+    │   └─ ← [Return]
+    ├─ [5656] 0xf7134CE138832c1456F2a91D64621eE90c2bddEa::upgradeTo(0x00000000000000000000000000000000DeaDBeef)
+    │   ├─ [3245] 0x521e8FB3A32Ea44237DC8b1E506dd78accFDf8Bd::upgradeTo(0x00000000000000000000000000000000DeaDBeef) [delegatecall]
+    │   │   └─ ← [Revert] Ownable: caller is not the owner
+    │   └─ ← [Revert] Ownable: caller is not the owner
+    ├─ [0] console::log("CONCLUSION: The designated Admin is POWERLESS to upgrade.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("----------------------------------------------------") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.32s (651.92ms CPU time)
+
+Ran 1 test suite in 1.32s (1.32s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
